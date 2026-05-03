@@ -11,7 +11,9 @@ const cors = require("cors");
 const app = express();
 
 
-app.use(cors());
+app.use(cors({
+  origin: "rs-bath-tiles.vercel.app"
+}));
 app.use(express.json());
 
 
