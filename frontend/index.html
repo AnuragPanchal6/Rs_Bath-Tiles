@@ -1,0 +1,1768 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RS Bath & Tiles | Luxury Bath & Tile Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream:    #faf8f5;
+      --warm:     #f2ede6;
+      --sand:     #e8ddd0;
+      --clay:     #c9b99f;
+      --stone:    #8c7b6b;
+      --charcoal: #2c2825;
+      --ink:      #1a1714;
+      --accent:   #7a9e87;   /* muted sage green */
+      --accent2:  #b8956a;   /* warm copper */
+      --white:    #ffffff;
+      --shadow-s: 0 4px 20px rgba(44,40,37,0.08);
+      --shadow-m: 0 12px 40px rgba(44,40,37,0.12);
+      --shadow-l: 0 24px 60px rgba(44,40,37,0.16);
+      --radius:   16px;
+      --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+    
+.rv-wrap{display:grid;grid-template-columns:1fr 280px;gap:0;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;height:460px}
+.rv-scene{position:relative;overflow:hidden;height:460px}
+.rv-scene canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+.rv-panel{background:var(--color-background-primary);border-left:0.5px solid var(--color-border-tertiary);padding:1rem;overflow-y:auto;display:flex;flex-direction:column;gap:1rem}
+.rv-section-label{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.swatch-row{display:flex;gap:6px;flex-wrap:wrap}
+.swatch{width:28px;height:28px;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:transform .12s,border-color .12s;flex-shrink:0}
+.swatch.active{border-color:var(--color-text-primary);transform:scale(1.15)}
+.swatch:hover{transform:scale(1.1)}
+.slider-row{display:flex;align-items:center;gap:8px}
+.slider-row label{font-size:12px;color:var(--color-text-secondary);min-width:48px}
+.slider-row input{flex:1}
+.slider-row span{font-size:12px;font-weight:500;min-width:30px;text-align:right}
+.rv-btn-row{display:flex;gap:6px;flex-wrap:wrap}
+.rv-btn{font-size:12px;padding:5px 10px;border-radius:6px;border:0.5px solid var(--color-border-secondary);background:transparent;cursor:pointer;color:var(--color-text-primary)}
+.rv-btn.active{background:var(--color-text-primary);color:var(--color-background-primary)}
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ========== SCROLLBAR ========== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--warm); }
+    ::-webkit-scrollbar-thumb { background: var(--clay); border-radius: 3px; }
+
+    /* ========== NAVBAR ========== */
+    #header {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      background: rgba(250,248,245,0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,185,159,0.25);
+      transition: var(--transition);
+    }
+
+    #header.scrolled {
+      padding: 12px 48px;
+      box-shadow: var(--shadow-s);
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent2); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--charcoal);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--stone);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--accent2);
+      transition: width 0.3s ease;
+    }
+    nav a:hover { color: var(--ink); }
+    nav a:hover::after { width: 100%; }
+
+    .enquiry-btn {
+      background: var(--charcoal);
+      color: var(--cream);
+      border: none;
+      padding: 10px 22px;
+      border-radius: 100px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+    .enquiry-btn:hover {
+      background: var(--accent2);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(184,149,106,0.3);
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      height: 100vh; min-height: 600px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(26,23,20,0.60) 0%,
+        rgba(26,23,20,0.30) 60%,
+        rgba(122,158,135,0.15) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      color: var(--white);
+      padding: 0 24px;
+      animation: heroIn 1.2s ease both;
+    }
+
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.9);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .hero-content h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 7vw, 80px);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .hero-content h1 em {
+      font-style: italic;
+      color: #d4c5b0;
+    }
+
+    .hero-content p {
+      font-size: clamp(14px, 2vw, 18px);
+      font-weight: 300;
+      opacity: 0.85;
+      margin-bottom: 36px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent2);
+      color: var(--white);
+      border: none;
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: #a67d52;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(184,149,106,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.5);
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.8);
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.6);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .scroll-indicator::after {
+      content: '';
+      width: 1px; height: 36px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ========== SECTION BASE ========== */
+    section { padding: 100px 48px; }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--stone);
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    /* ========== ABOUT ========== */
+    #about {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-img-wrap {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: var(--warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-float-card {
+      position: absolute;
+      bottom: -24px; right: -24px;
+      background: var(--charcoal);
+      color: var(--white);
+      padding: 24px 28px;
+      border-radius: var(--radius);
+      min-width: 160px;
+      box-shadow: var(--shadow-m);
+    }
+
+    .about-float-card .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--accent2);
+    }
+
+    .about-float-card .label {
+      font-size: 12px;
+      font-weight: 400;
+      opacity: 0.7;
+      margin-top: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .stat-box {
+      background: var(--warm);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-box .s-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--accent2);
+    }
+    .stat-box .s-label {
+      font-size: 12px;
+      color: var(--stone);
+      font-weight: 400;
+      margin-top: 4px;
+    }
+
+    /* ========== PRODUCTS ========== */
+    #products {
+      background: var(--cream);
+      text-align: center;
+    }
+
+    #products .section-sub {
+      margin: 0 auto 60px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 0;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-s);
+      transition: var(--transition);
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-l);
+    }
+
+    .product-card .img-wrap {
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: var(--warm);
+    }
+
+    .product-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+
+    .product-card:hover img { transform: scale(1.06); }
+
+    .product-card .card-body {
+      padding: 20px 22px 24px;
+    }
+
+    .product-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .product-card p {
+      font-size: 13px;
+      color: var(--stone);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    .card-arrow {
+      position: absolute;
+      top: 18px; right: 18px;
+      width: 36px; height: 36px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-s);
+      opacity: 0;
+      transform: scale(0.8);
+      transition: var(--transition);
+    }
+    .product-card:hover .card-arrow {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ========== BRANDS ========== */
+    #brands {
+      background: var(--charcoal);
+      color: var(--white);
+      text-align: center;
+      padding: 80px 48px;
+    }
+
+    #brands .section-title { color: var(--cream); }
+    #brands .section-tag { color: var(--clay); }
+
+    .brands-strip {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .brand-pill {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.85);
+      padding: 18px 36px;
+      border-radius: 100px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      transition: var(--transition);
+    }
+
+    .brand-pill:hover {
+      background: rgba(184,149,106,0.2);
+      border-color: var(--accent2);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    /* ========== WHY US ========== */
+    #why {
+      background: var(--warm);
+      text-align: center;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      margin-top: 60px;
+    }
+
+    .why-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      transition: var(--transition);
+      box-shadow: var(--shadow-s);
+    }
+    .why-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-m);
+    }
+
+    .why-icon {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--warm), var(--sand));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 26px;
+    }
+
+    .why-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .why-card p {
+      font-size: 13.5px;
+      color: var(--stone);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* ========== GALLERY ========== */
+    #gallery {
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .gallery-grid .g-item {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      background: var(--warm);
+    }
+
+    .gallery-grid .g-item:first-child {
+      grid-column: 1 / 3;
+      grid-row: 1 / 2;
+    }
+
+    .gallery-grid .g-item img {
+      width: 100%; height: 100%;
+      min-height: 200px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .g-item:hover img { transform: scale(1.05); }
+
+    .g-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,23,20,0);
+      transition: background 0.4s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 24px;
+      opacity: 0;
+    }
+    .g-item:hover .g-overlay {
+      background: rgba(26,23,20,0.35);
+      opacity: 1;
+    }
+
+    /* ========== AI BANNER ========== */
+    #ai-banner {
+      background: linear-gradient(135deg, var(--accent) 0%, #5a7d6a 100%);
+      padding: 60px 48px;
+      text-align: center;
+      color: var(--white);
+    }
+
+    #ai-banner h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    #ai-banner p {
+      font-size: 15px;
+      opacity: 0.85;
+      max-width: 560px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+
+    #ai-banner .ai-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ai-pill {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      padding: 8px 18px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    /* ========== CONTACT ========== */
+    #contact {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .contact-info { }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: var(--warm);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+
+    .contact-item h5 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--stone);
+      margin-bottom: 4px;
+    }
+
+    .contact-item p {
+      font-size: 15px;
+      color: var(--charcoal);
+      line-height: 1.5;
+    }
+
+    .map-embed {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-m);
+    }
+
+    .map-embed iframe {
+      width: 100%;
+      height: 340px;
+      border: none;
+      display: block;
+    }
+
+    /* ========== POPUP / ENQUIRY ========== */
+    .popup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26,23,20,0.65);
+      backdrop-filter: blur(6px);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .popup.active { display: flex; }
+
+    .popup-content {
+      background: var(--white);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: var(--shadow-l);
+      position: relative;
+      animation: popIn 0.3s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(12px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .popup-header h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .close-btn {
+      width: 34px; height: 34px;
+      background: var(--warm);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--charcoal);
+      transition: background 0.2s;
+    }
+    .close-btn:hover { background: var(--sand); }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--sand);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--charcoal);
+      background: var(--cream);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent2);
+      background: var(--white);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 80px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--charcoal);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: var(--transition);
+    }
+    .submit-btn:hover {
+      background: var(--accent2);
+      transform: translateY(-1px);
+    }
+
+    /* ========== FLOATING BUTTONS ========== */
+    .fab-group {
+      position: fixed;
+      bottom: 28px; right: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 10000;
+    }
+
+    .fab {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 100px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--white);
+      box-shadow: var(--shadow-m);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .fab:hover { transform: translateY(-3px) scale(1.03); }
+
+    .fab-whatsapp { background: #25d366; }
+    .fab-call     { background: var(--accent2); }
+
+    .fab-icon {
+      width: 22px; height: 22px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+    }
+
+    footer span { color: var(--accent2); }
+
+    /* ========== MOBILE NAV OVERLAY ========== */
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      inset: 0;
+      top: 70px;
+      background: rgba(250,248,245,0.97);
+      backdrop-filter: blur(12px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .nav-mobile.open { display: flex; }
+
+    .nav-mobile a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    .nav-mobile a:hover { color: var(--accent2); }
+
+    /* ========== TOAST ========== */
+    .toast {
+      position: fixed;
+      bottom: 80px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--charcoal);
+      color: var(--white);
+      padding: 14px 24px;
+      border-radius: 100px;
+      font-size: 14px;
+      z-index: 99999;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.4s ease;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      section { padding: 80px 36px; }
+      #header { padding: 16px 36px; }
+      #about { grid-template-columns: 1fr; gap: 48px; }
+      #contact { grid-template-columns: 1fr; gap: 48px; }
+      .about-float-card { right: 12px; bottom: -16px; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 72px 24px; }
+      #header { padding: 16px 24px; }
+      #header.scrolled { padding: 12px 24px; }
+
+      nav ul, .enquiry-btn { display: none; }
+      .hamburger { display: flex; }
+
+      #about { grid-template-columns: 1fr; }
+      #contact { grid-template-columns: 1fr; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .gallery-grid .g-item:first-child {
+        grid-column: 1 / 3;
+      }
+
+      .about-float-card {
+        position: static;
+        margin-top: 16px;
+        display: inline-block;
+      }
+
+      .about-stats { grid-template-columns: 1fr 1fr; }
+
+      #brands { padding: 60px 24px; }
+      #ai-banner { padding: 48px 24px; }
+
+      .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+      }
+
+      .fab .fab-label { display: none; }
+      .fab { padding: 14px; border-radius: 50%; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 { font-size: 34px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-grid .g-item:first-child { grid-column: auto; }
+      .form-row { grid-template-columns: 1fr; }
+      .popup-content { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <a class="logo" href="#home">RS Bath & <span>Tiles</span></a>
+
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#brands">Brands</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <button class="enquiry-btn" onclick="openForm()">Enquiry</button>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Mobile Nav -->
+<div class="nav-mobile" id="mobileNav">
+  <a href="#home"     onclick="closeMenu()">Home</a>
+  <a href="#about"    onclick="closeMenu()">About</a>
+  <a href="#products" onclick="closeMenu()">Products</a>
+  <a href="#brands"   onclick="closeMenu()">Brands</a>
+  <a href="#gallery"  onclick="closeMenu()">Gallery</a>
+  <a href="#contact"  onclick="closeMenu()">Contact</a>
+  <button class="enquiry-btn" onclick="closeMenu(); openForm();">Enquiry</button>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="home" class="hero">
+  <video autoplay muted loop playsinline>
+    <source src="video/front video.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Premium Showroom · Faridabad</div>
+    <h1>Luxury Bath &amp; <em>Tile</em><br>Solutions</h1>
+    <p>Sanitaryware · Faucets · Wellness · Tiles</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="openForm()">Get Free Enquiry</button>
+      <a class="btn-outline" href="#products">View Products</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">Scroll</div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-visual">
+    <div class="about-img-wrap">
+      <img src="images/gallery.jpeg" alt="RS Bath & Tiles Showroom" onerror="this.style.background='#e8ddd0'">
+    </div>
+    <div class="about-float-card">
+      <div class="num">1+</div>
+      <div class="label">Years of Excellence</div>
+    </div>
+  </div>
+
+  <div class="about-text">
+    <p class="section-tag">Who We Are</p>
+    <h2 class="section-title">Crafting Beautiful<br>Bath Spaces</h2>
+    <p class="section-sub">
+      RSBath &amp; Tiles is a premium showroom offering world-class bath fittings,
+      sanitaryware, tiles and wellness solutions. Located at P/13, Sector 86, Faridabad, Haryana 121007 — we bring trusted brands and modern designs
+      under one roof.
+    </p>
+
+    <div class="about-stats">
+      <div class="stat-box">
+        <div class="s-num">500+</div>
+        <div class="s-label">Products</div>
+      </div>
+      <div class="stat-box">
+        <div class="s-num">3+</div>
+        <div class="s-label">Top Brands</div>
+      </div>
+      <div class="stat-box">
+        <div class="s-num">1000+</div>
+        <div class="s-label">Happy Clients</div>
+      </div>
+      <div class="stat-box">
+        <div class="s-num">7</div>
+        <div class="s-label">Categories</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section id="products">
+  <p class="section-tag">What We Offer</p>
+  <h2 class="section-title">Our Products</h2>
+  <p class="section-sub" style="margin: 0 auto 48px;">
+    Explore our curated collection of premium bath &amp; tile solutions
+    designed for every style and budget.
+  </p>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="img-wrap">
+        <img src="images/Faucet h1.png" alt="Faucets" onerror="this.src='https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&q=80'">
+      </div>
+      <div class="card-arrow">→</div>
+      <div class="card-body">
+        <h3>Faucets</h3>
+        <p>Premium finish faucets for kitchen &amp; bath</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="img-wrap">
+        <img src="images/Sanitaryware_h1.jpg" alt="Sanitaryware" onerror="this.src='https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=500&q=80'">
+      </div>
+      <div class="card-arrow">→</div>
+      <div class="card-body">
+        <h3>Sanitaryware</h3>
+        <p>Elegant commodes, wash basins &amp; more</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="img-wrap">
+        <img src="images/shower h1.jpg" alt="Shower Panels" onerror="this.src='https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=500&q=80'">
+      </div>
+      <div class="card-arrow">→</div>
+      <div class="card-body">
+        <h3>Shower Panels</h3>
+        <p>Rainfall &amp; body jet shower systems</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="img-wrap">
+        <img src="images/Home page_Banner (1).jpg" alt="Wellness" onerror="this.src='https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=500&q=80'">
+      </div>
+      <div class="card-arrow">→</div>
+      <div class="card-body">
+        <h3>Wellness</h3>
+        <p>Steam rooms, jacuzzis &amp; spa equipment</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="img-wrap">
+        <img src="images/tiles-h1.jpg" alt="Tiles" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80'">
+      </div>
+      <div class="card-arrow">→</div>
+      <div class="card-body">
+        <h3>Tiles</h3>
+        <p>Floor, wall &amp; designer tiles in every finish</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="img-wrap">
+        <img src="images/Handmade sinks h1.jpg" alt="Kitchen Sinks" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=80'">
+      </div>
+      <div class="card-arrow">→</div>
+      <div class="card-body">
+        <h3>Kitchen Sinks</h3>
+        <p>Handmade &amp; steel sinks for modern kitchens</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="img-wrap">
+        <img src="images/mirror h1.jpg" alt="Mirrors & Accessories" onerror="this.src='https://images.unsplash.com/photo-1620626011761-996317702470?w=500&q=80'">
+      </div>
+      <div class="card-arrow">→</div>
+      <div class="card-body">
+        <h3>Mirrors &amp; Accessories</h3>
+        <p>Lighted mirrors, towel rails &amp; more</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== BRANDS ===== -->
+<section id="brands">
+  <p class="section-tag">Our Partners</p>
+  <h2 class="section-title" style="color:var(--cream)">Trusted Brands</h2>
+  <div class="brands-strip">
+    <div class="brand-pill">CERA</div>
+    <div class="brand-pill">Jaquar</div>
+    <div class="brand-pill">Somany</div>
+    <div class="brand-pill">Hindware</div>
+    <div class="brand-pill">Carysil</div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section id="why">
+  <p class="section-tag">Why Choose Us</p>
+  <h2 class="section-title" style="text-align:center;">What Sets Us Apart</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🏆</div>
+      <h4>Top Brands</h4>
+      <p>Authorised dealer of India's most trusted bath brands like CERA, Jaquar &amp; Hindware.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎨</div>
+      <h4>Design Expertise</h4>
+      <p>Our team helps you design your dream bathroom with expert consultations.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <h4>Best Pricing</h4>
+      <p>Competitive pricing with transparent quotes — no hidden charges.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🚚</div>
+      <h4>Fast Delivery</h4>
+      <p>Reliable delivery across Faridabad and nearby regions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery">
+  <p class="section-tag">Inspiration</p>
+  <h2 class="section-title" style="text-align:center;">Our Gallery</h2>
+
+  <div class="gallery-grid">
+    <div class="g-item">
+      <img src="images/gallery.jpeg" alt="Showroom" onerror="this.src='https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80'">
+      <div class="g-overlay">🔍</div>
+    </div>
+    <div class="g-item">
+      <img src="images/Faucet h1.png" alt="Faucets" onerror="this.src='https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&q=80'">
+      <div class="g-overlay">🔍</div>
+    </div>
+    <div class="g-item">
+      <img src="images/tiles-h1.jpg" alt="Tiles" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80'">
+      <div class="g-overlay">🔍</div>
+    </div>
+    <div class="g-item">
+      <img src="images/shower h1.jpg" alt="Shower" onerror="this.src='https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=400&q=80'">
+      <div class="g-overlay">🔍</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AI FEATURES BANNER ===== -->
+<section id="ai-banner">
+   <h2> Upgrade with AI Feature</h2>
+<div class="rv-wrap">
+  <div class="rv-scene" id="rvScene">
+    <canvas id="rvCanvas"></canvas>
+  </div>
+  <div class="rv-panel">
+    <div>
+      <div class="rv-section-label">Wall color</div>
+      <div class="swatch-row" id="wallSwatches"></div>
+    </div>
+    <div>
+      <div class="rv-section-label">Floor</div>
+      <div class="swatch-row" id="floorSwatches"></div>
+    </div>
+    <div>
+      <div class="rv-section-label">Furniture</div>
+      <div class="rv-btn-row" id="furnitureRow"></div>
+    </div>
+    <div>
+      <div class="rv-section-label">Sofa color</div>
+      <div class="swatch-row" id="sofaSwatches"></div>
+    </div>
+    <div>
+      <div class="rv-section-label">Lighting</div>
+      <div class="slider-row">
+        <label>Bright</label>
+        <input type="range" min="30" max="100" value="80" id="lightSlider" step="1">
+        <span id="lightVal">80%</span>
+      </div>
+    </div>
+    <div>
+      <div class="rv-section-label">Time of day</div>
+      <div class="rv-btn-row" id="timeRow">
+        <button class="rv-btn active" data-time="day">Day</button>
+        <button class="rv-btn" data-time="evening">Evening</button>
+        <button class="rv-btn" data-time="night">Night</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- <h2> Upgrade with AI Features</h2> -->
+  <!-- <p>
+    You can easily add these AI-powered features to give customers a premium experience.
+    Ask us how to integrate them!
+  </p>
+  <div class="ai-pills">
+    <span class="ai-pill">✨ AI Product Recommender</span>
+    <span class="ai-pill">💬 WhatsApp AI Chatbot</span>
+    <span class="ai-pill">🏠 Room Visualizer</span>
+    <span class="ai-pill">📐 Tile Calculator</span>
+    <span class="ai-pill">🎨 Bathroom Design Assistant</span>
+  </div> -->
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="contact-info">
+    <p class="section-tag">Get In Touch</p>
+    <h2 class="section-title">Visit Our<br>Showroom</h2>
+
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div>
+        <h5>Address</h5>
+        <p>P/13, Sector 86, Faridabad, Haryana 121007</p>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div>
+        <h5>Phone</h5>
+        <p><a href="tel:8178225659" style="color:inherit;text-decoration:none;">+91 81782 25659</a></p>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-icon">📧</div>
+      <div>
+        <h5>Email</h5>
+        <p><a href="mailto:rsbathtiles@gmail.com" style="color:inherit;text-decoration:none;">rsbathtiles@gmail.com</a></p>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-icon">🕐</div>
+      <div>
+        <h5>Hours</h5>
+        <p>Mon–Sat: 10 AM – 8 PM<br>Sunday: 11 AM – 8 PM</p>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="openForm()" style="margin-top:8px;">
+      Send Enquiry →
+    </button>
+  </div>
+
+  <div>
+    <div class="map-embed">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3509.313848902319!2d77.33546377549261!3d28.40978527578715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjjCsDI0JzM1LjIiTiA3N8KwMjAnMTYuOSJF!5e0!3m2!1sen!2sin!4v1777791886114!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <!-- <iframe
+        src="https://maps.google.com/maps?q=Sector+86+87,+Faridabad,+Haryana&output=embed"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe> -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2025 <span>RS Bath &amp; Tiles</span> · Faridabad, Haryana · All Rights Reserved</p>
+  <p style="margin-top:8px; font-size:12px;">Sector 86 · rsbathtiles@gmail.com · +91 81782 25659</p>
+</footer>
+
+<!-- ===== FLOATING BUTTONS ===== -->
+<div class="fab-group">
+  <a href="https://wa.me/8178225659" class="fab fab-whatsapp" target="_blank">
+    <span class="fab-icon">💬</span>
+    <span class="fab-label">WhatsApp</span>
+  </a>
+  <a href="tel:8178225659" class="fab fab-call">
+    <span class="fab-icon">📞</span>
+    <span class="fab-label">Call Now</span>
+  </a>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== ENQUIRY POPUP ===== -->
+<div id="popup" class="popup">
+  <div class="popup-content">
+    <div class="popup-header">
+      <h3>Product Enquiry</h3>
+      <button class="close-btn" onclick="closeForm()">✕</button>
+    </div>
+
+    <form id="enquiryForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" name="name" placeholder="Rahul Sharma" required>
+        </div>
+        <div class="form-group">
+          <label>Phone *</label>
+          <input type="tel" name="phone" placeholder="9876588210" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="you@email.com">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Enquiry Type</label>
+          <select name="enquiryType">
+            <option value="Showroom Visit">Showroom Visit</option>
+            <option value="Product Inquiry">Product Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Product</label>
+          <select name="product">
+            <option value="Faucets">Faucets</option>
+            <option value="Sanitaryware">Sanitaryware</option>
+            <option value="Shower Panels">Shower Panels</option>
+            <option value="Wellness">Wellness</option>
+            <option value="Tiles">Tiles</option>
+            <option value="Kitchen Sinks">Kitchen Sinks</option>
+            <option value="Mirrors & Accessories">Mirrors &amp; Accessories</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Your Requirement</label>
+        <textarea name="message" placeholder="Describe what you're looking for..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit Enquiry →</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+  /* --- Navbar scroll effect --- */
+  window.addEventListener('scroll', () => {
+    document.getElementById('header').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  /* --- Mobile menu --- */
+  function toggleMenu() {
+    const hb = document.getElementById('hamburger');
+    const mn = document.getElementById('mobileNav');
+    hb.classList.toggle('open');
+    mn.classList.toggle('open');
+    document.body.style.overflow = mn.classList.contains('open') ? 'hidden' : '';
+  }
+
+  function closeMenu() {
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('mobileNav').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* --- Popup --- */
+  function openForm() {
+    document.getElementById('popup').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeForm() {
+    document.getElementById('popup').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  /* Close popup on backdrop click */
+  document.getElementById('popup').addEventListener('click', function(e) {
+    if (e.target === this) closeForm();
+  });
+
+  /* --- Toast --- */
+  function showToast(msg, duration = 3000) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), duration);
+  }
+
+  /* --- Enquiry Form Submit --- */
+  document.getElementById('enquiryForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const submitBtn = this.querySelector('.submit-btn');
+    submitBtn.textContent = 'Sending…';
+    submitBtn.disabled = true;
+
+    const formData = {
+      name: this.name.value,
+      phone: this.phone.value,
+      email: this.email.value,
+      enquiryType: this.enquiryType.value,
+      product: this.product.value,
+      message: this.message.value
+    };
+
+    try {
+      const apiURL = `http://${window.location.hostname}:5000/api/enquiry`;
+      const res = await fetch(apiURL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        showToast('✅ Enquiry sent! Opening WhatsApp…');
+        setTimeout(() => window.open(data.whatsappLink, '_blank'), 800);
+        this.reset();
+        closeForm();
+      } else {
+        showToast('⚠️ ' + (data.msg || 'Something went wrong'));
+      }
+    } catch (err) {
+      showToast('⚠️ Server error. Please call or WhatsApp us.');
+    } finally {
+      submitBtn.textContent = 'Submit Enquiry →';
+      submitBtn.disabled = false;
+    }
+  });
+
+  /* --- Scroll animations (Intersection Observer) --- */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.style.opacity = '1';
+        el.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .why-card, .stat-box, .brand-pill').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+  
+const wallColors=[{c:'#F5F0E8',n:'Cream'},{c:'#E8D5C4',n:'Sand'},{c:'#D4E4D0',n:'Sage'},{c:'#C8D8E8',n:'Sky'},{c:'#E8D0D0',n:'Blush'},{c:'#D0D0E8',n:'Lavender'},{c:'#E0E8D8',n:'Mint'},{c:'#F0E8D0',n:'Wheat'},{c:'#2C2C2C',n:'Charcoal'}];
+const floorColors=[{c:'#C8A878',n:'Oak'},{c:'#8B6B4A',n:'Walnut'},{c:'#D4C4A0',n:'Pine'},{c:'#6B5A4A',n:'Dark oak'},{c:'#E8E0D8',n:'Marble'},{c:'#A0A0A0',n:'Concrete'}];
+const sofaColors=[{c:'#8B7355',n:'Tan'},{c:'#4A6741',n:'Forest'},{c:'#6B7B8D',n:'Slate'},{c:'#C8A878',n:'Camel'},{c:'#2C2C2C',n:'Black'},{c:'#E8E0D0',n:'Cream'}];
+const furnitureSets=['Minimal','Classic','Modern','Cozy'];
+
+let state={wall:'#F5F0E8',floor:'#C8A878',sofa:'#8B7355',furniture:'Minimal',light:80,time:'day'};
+
+const canvas=document.getElementById('rvCanvas');
+const scene=document.getElementById('rvScene');
+const ctx=canvas.getContext('2d');
+
+// Fix: set canvas pixel size once from the scene's fixed CSS height, never resize on slider
+function initCanvas(){
+  const W=scene.clientWidth||600;
+  const H=460;
+  canvas.width=W;
+  canvas.height=H;
+}
+
+function hexToRgb(h){const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);return{r,g,b};}
+function applyLight(h,light,time){
+  let{r,g,b}=hexToRgb(h);
+  const f=light/100;
+  let tint={r:0,g:0,b:0};
+  if(time==='evening')tint={r:30,g:10,b:-20};
+  else if(time==='night')tint={r:-30,g:-20,b:20};
+  return`rgb(${Math.min(255,Math.max(0,Math.round(r*f+tint.r)))},${Math.min(255,Math.max(0,Math.round(g*f+tint.g)))},${Math.min(255,Math.max(0,Math.round(b*f+tint.b)))})`;
+}
+function shadeHex(hex,pct){
+  let{r,g,b}=hexToRgb(hex);
+  r=Math.min(255,Math.max(0,r+pct*2));g=Math.min(255,Math.max(0,g+pct*2));b=Math.min(255,Math.max(0,b+pct*2));
+  return'#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function ac(c,a=0){return applyLight(shadeHex(c,a),state.light,state.time);}
+
+function draw(){
+  const W=canvas.width, H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const{wall,floor,sofa,furniture,light,time}=state;
+  const rx=W*0.12,ry=H*0.08,fl=H*0.7;
+
+  // Back wall
+  ctx.fillStyle=applyLight(wall,light,time);
+  ctx.beginPath();ctx.moveTo(rx,ry);ctx.lineTo(W-rx,ry);ctx.lineTo(W-rx,fl);ctx.lineTo(rx,fl);ctx.closePath();ctx.fill();
+
+  // Left wall
+  ctx.fillStyle=applyLight(shadeHex(wall,-15),light,time);
+  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(rx,ry);ctx.lineTo(rx,fl);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+
+  // Right wall
+  ctx.fillStyle=applyLight(shadeHex(wall,-8),light,time);
+  ctx.beginPath();ctx.moveTo(W,0);ctx.lineTo(W-rx,ry);ctx.lineTo(W-rx,fl);ctx.lineTo(W,H);ctx.closePath();ctx.fill();
+
+  // Floor
+  ctx.fillStyle=applyLight(floor,light,time);
+  ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(rx,fl);ctx.lineTo(W-rx,fl);ctx.lineTo(W,H);ctx.closePath();ctx.fill();
+
+  // Floor lines
+  ctx.strokeStyle=applyLight(shadeHex(floor,-20),light,time);ctx.lineWidth=0.5;
+  for(let i=1;i<6;i++){const t=i/6,y0=fl+(H-fl)*t,x0=rx-(rx)*t,x1=W-rx+(rx)*t;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y0);ctx.stroke();}
+  for(let i=0;i<7;i++){const t=i/6,sx=rx+(W-2*rx)*t,ex=0+W*t,cex=Math.min(W,Math.max(0,ex));ctx.beginPath();ctx.moveTo(sx,fl);ctx.lineTo(cex,H);ctx.stroke();}
+
+  // Ceiling
+  ctx.fillStyle=applyLight(shadeHex(wall,10),light,time);
+  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W,0);ctx.lineTo(W-rx,ry);ctx.lineTo(rx,ry);ctx.closePath();ctx.fill();
+
+  // Light fixture
+  if(time==='day'){
+    ctx.fillStyle='rgba(255,255,200,0.7)';ctx.beginPath();ctx.ellipse(W/2,ry+6,18,6,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(255,255,150,0.12)';ctx.beginPath();ctx.moveTo(W/2-90,ry);ctx.lineTo(W/2+90,ry);ctx.lineTo(W/2+40,fl);ctx.lineTo(W/2-40,fl);ctx.closePath();ctx.fill();
+  }else if(time==='evening'){
+    ctx.fillStyle='rgba(255,200,100,0.8)';ctx.beginPath();ctx.ellipse(W/2,ry+6,20,7,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(255,180,80,0.15)';ctx.beginPath();ctx.moveTo(W/2-100,ry);ctx.lineTo(W/2+100,ry);ctx.lineTo(W/2+50,fl);ctx.lineTo(W/2-50,fl);ctx.closePath();ctx.fill();
+  }else{
+    ctx.fillStyle='rgba(180,200,255,0.7)';ctx.beginPath();ctx.ellipse(W/2,ry+6,20,7,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(150,170,255,0.1)';ctx.beginPath();ctx.moveTo(W/2-100,ry);ctx.lineTo(W/2+100,ry);ctx.lineTo(W/2+50,fl);ctx.lineTo(W/2-50,fl);ctx.closePath();ctx.fill();
+  }
+
+  drawFurniture(ctx,W,H,fl);
+}
+
+function drawFurniture(ctx,W,H,fl){
+  const{furniture,floor,sofa}=state;
+  const sfW=W*0.38,sfH=H*0.12,sfY=fl+H*0.01,sfX=W/2-W*0.38/2;
+
+  if(furniture!=='Minimal'){
+    ctx.fillStyle='rgba(180,160,140,0.3)';ctx.beginPath();ctx.ellipse(W/2,fl+H*0.12,W*0.25,H*0.08,0,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='rgba(160,140,120,0.5)';ctx.lineWidth=1;ctx.stroke();
+  }
+
+  // Coffee table
+  const tbW=W*0.22,tbH=H*0.04,tbY=fl+H*0.08;
+  ctx.fillStyle=ac(floor,-5);ctx.fillRect(W/2-tbW/2,tbY,tbW,tbH);
+  ctx.fillStyle=ac(floor,-20);ctx.fillRect(W/2-tbW/2+4,tbY+tbH,6,H*0.03);ctx.fillRect(W/2+tbW/2-10,tbY+tbH,6,H*0.03);
+
+  // Sofa back
+  ctx.fillStyle=ac(sofa,-10);ctx.fillRect(sfX,sfY-sfH*0.5,sfW,sfH*0.55);
+  // Sofa seat
+  ctx.fillStyle=applyLight(sofa,state.light,state.time);ctx.fillRect(sfX+4,sfY,sfW-8,sfH);
+  // Arms
+  ctx.fillStyle=ac(sofa,-15);ctx.fillRect(sfX,sfY-sfH*0.3,14,sfH*1.3);ctx.fillRect(sfX+sfW-14,sfY-sfH*0.3,14,sfH*1.3);
+  // Cushions
+  ctx.fillStyle=ac(sofa,10);ctx.fillRect(sfX+18,sfY+4,(sfW-36)/2-4,sfH-12);ctx.fillRect(sfX+(sfW-36)/2+22,sfY+4,(sfW-36)/2-4,sfH-12);
+  if(furniture==='Cozy'||furniture==='Classic'){
+    ctx.fillStyle='rgba(255,255,255,0.4)';ctx.fillRect(sfX+22,sfY+6,18,sfH*0.55);ctx.fillRect(sfX+sfW-42,sfY+6,18,sfH*0.55);
+  }
+
+  // Side table + lamp
+  if(furniture==='Classic'||furniture==='Cozy'){
+    const stX=sfX+sfW+10;
+    ctx.fillStyle=ac(floor,-8);ctx.fillRect(stX,sfY+sfH*0.3,28,sfH*0.5);ctx.fillRect(stX+2,sfY+sfH*0.3-12,24,10);
+    ctx.fillStyle=ac(floor,5);ctx.fillRect(stX+10,sfY,8,sfH*0.3);
+    ctx.fillStyle='rgba(255,240,180,0.9)';ctx.beginPath();ctx.moveTo(stX+3,sfY);ctx.lineTo(stX+25,sfY);ctx.lineTo(stX+19,sfY-H*0.05);ctx.lineTo(stX+9,sfY-H*0.05);ctx.closePath();ctx.fill();
+  }
+
+  // TV / painting
+  const rx=W*0.12,ry=H*0.08;
+  const tvW=W*0.25,tvH=H*0.1,tvX=W/2-W*0.25/2,tvY=fl-H*0.38;
+  if(furniture==='Modern'||furniture==='Classic'||furniture==='Minimal'){
+    ctx.fillStyle='#1a1a1a';ctx.fillRect(tvX,tvY,tvW,tvH);
+    ctx.fillStyle='rgba(60,100,200,0.4)';ctx.fillRect(tvX+2,tvY+2,tvW-4,tvH-4);
+    ctx.fillStyle='#111';ctx.fillRect(W/2-4,tvY+tvH,8,H*0.02);ctx.fillRect(W/2-14,tvY+tvH+H*0.02,28,4);
+  }else{
+    ctx.fillStyle=ac(state.wall,15);ctx.fillRect(tvX,tvY,tvW,tvH);
+    ctx.strokeStyle=ac(floor,-20);ctx.lineWidth=2;ctx.strokeRect(tvX,tvY,tvW,tvH);
+    ctx.fillStyle='rgba(100,140,180,0.5)';ctx.fillRect(tvX+6,tvY+6,tvW-12,tvH-12);
+    ctx.fillStyle='rgba(80,120,60,0.5)';ctx.beginPath();ctx.ellipse(tvX+tvW/2,tvY+tvH*0.6,tvW*0.2,tvH*0.3,0,0,Math.PI*2);ctx.fill();
+  }
+
+  // Plant
+  if(furniture==='Cozy'||furniture==='Modern'){
+    const px=sfX-50,py=sfY-H*0.05;
+    ctx.fillStyle=ac(floor,-15);ctx.fillRect(px,py,20,H*0.06);
+    ctx.fillStyle='rgba(60,120,60,0.8)';
+    [[px+10,py,-12],[px+10,py,-6],[px+10,py,8],[px+6,py-6,0],[px+14,py-6,0]].forEach(([x,y,a])=>{
+      ctx.save();ctx.translate(x,y);ctx.rotate(a*Math.PI/180);ctx.beginPath();ctx.ellipse(0,-H*0.04,5,H*0.05,0,0,Math.PI*2);ctx.fill();ctx.restore();
+    });
+  }
+
+  // Bookshelf
+  if(furniture==='Classic'||furniture==='Cozy'){
+    const bx=W-rx-50,by=fl-H*0.25;
+    ctx.fillStyle=ac(floor,-5);ctx.fillRect(bx,by,44,H*0.25);
+    ctx.strokeStyle=ac(floor,-25);ctx.lineWidth=1;
+    [0.33,0.66].forEach(t=>{ctx.beginPath();ctx.moveTo(bx,by+H*0.25*t);ctx.lineTo(bx+44,by+H*0.25*t);ctx.stroke();});
+    const bc=['#8B4A4A','#4A6B8B','#4A8B5A','#8B7B4A','#6B4A8B'];
+    let bkx=bx+3;bc.forEach(c=>{ctx.fillStyle=c;ctx.fillRect(bkx,by+4,7,H*0.25*0.3);bkx+=8;});
+    bkx=bx+3;bc.slice(0,3).forEach(c=>{ctx.fillStyle=c;ctx.fillRect(bkx,by+H*0.25*0.36,7,H*0.25*0.3);bkx+=9;});
+  }
+}
+
+function makeSwatches(id,arr,key){
+  const el=document.getElementById(id);
+  arr.forEach(({c,n})=>{
+    const d=document.createElement('div');
+    d.className='swatch'+(state[key]===c?' active':'');
+    d.style.background=c;d.title=n;
+    d.onclick=()=>{state[key]=c;el.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));d.classList.add('active');draw();};
+    el.appendChild(d);
+  });
+}
+
+function makeFurnitureBtns(){
+  const el=document.getElementById('furnitureRow');
+  furnitureSets.forEach(f=>{
+    const b=document.createElement('button');
+    b.className='rv-btn'+(state.furniture===f?' active':'');b.textContent=f;
+    b.onclick=()=>{state.furniture=f;el.querySelectorAll('.rv-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');draw();};
+    el.appendChild(b);
+  });
+}
+
+document.getElementById('timeRow').querySelectorAll('.rv-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    state.time=btn.dataset.time;
+    document.getElementById('timeRow').querySelectorAll('.rv-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');draw();
+  };
+});
+
+document.getElementById('lightSlider').oninput=function(){
+  state.light=+this.value;
+  document.getElementById('lightVal').textContent=this.value+'%';
+  draw(); // no canvas resize, just redraw
+};
+
+makeSwatches('wallSwatches',wallColors,'wall');
+makeSwatches('floorSwatches',floorColors,'floor');
+makeSwatches('sofaSwatches',sofaColors,'sofa');
+makeFurnitureBtns();
+initCanvas();
+draw();
+</script>
+
+</body>
+</html>

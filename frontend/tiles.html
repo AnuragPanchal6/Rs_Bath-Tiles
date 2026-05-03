@@ -1,0 +1,22 @@
+<h2>Tiles</h2>
+<div id="tiles"></div>
+
+<script>
+fetch(`http://${location.hostname}:5000/api/products/Tiles`)
+  .then(res => res.json())
+  .then(data => {
+    const box = document.getElementById("tiles");
+    data.forEach(p => {
+      box.innerHTML += `
+        <div>
+          <img src="http://${location.hostname}:5000/uploads/images/${p.image}">
+          <h3>${p.name}</h3>
+          <p>${p.description}</p>
+          <a href="http://${location.hostname}:5000/uploads/pdfs/${p.pdf}" target="_blank">
+            View Catalog
+          </a>
+        </div>
+      `;
+    });
+  });
+</script>
